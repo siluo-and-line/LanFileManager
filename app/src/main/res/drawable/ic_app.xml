@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 背景 -->
+    <path
+        android:fillColor="#1E88E5"
+        android:pathData="M14,0h80a14,14 0 0 1 14,14v80a14,14 0 0 1 -14,14h-80a14,14 0 0 1 -14,-14v-80a14,14 0 0 1 14,-14z" />
+    <!-- 文件夹 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,35h19l6,7h35a5,5 0 0 1 5,5v28a5,5 0 0 1 -5,5H24a5,5 0 0 1 -5,-5V40a5,5 0 0 1 5,-5z" />
+    <!-- Wi-Fi 弧线 -->
+    <path
+        android:fillColor="#1E88E5"
+        android:pathData="M54,52.5c5.6,0 10.8,2.1 14.7,5.8l-4.2,4.4A15.2,15.2 0 0 0 54,58.7c-4.1,0 -7.8,1.5 -10.5,4l-4.2,-4.4A20.7,20.7 0 0 1 54,52.5z" />
+    <path
+        android:fillColor="#1E88E5"
+        android:pathData="M54,61.5c2.7,0 5.2,1 7.1,2.7l-7.1,7.4 -7.1,-7.4A10.6,10.6 0 0 1 54,61.5z" />
+</vector>

@@ -1,0 +1,21 @@
+# Gradle 缓存与构建产物
+.gradle/
+.gradle-user-home/
+build/
+app/build/
+local.properties
+
+# 打包产物（APK 通过 GitHub Releases 发布）
+*.apk
+*.idsig
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+# 杂项图片
+9f3631c35cf30aa56bb0383564ad4314.png

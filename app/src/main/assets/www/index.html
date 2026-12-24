@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b13">
+<meta name="color-scheme" content="dark">
+<title>局域网文件管理</title>
+<link rel="stylesheet" href="/static/style.css?v=142">
+<link rel="icon" href="/static/favicon.svg?v=140" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4.2a2 2 0 0 1 1.6.8l.9 1.2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 11h18"/></svg></span>
+      <span class="brand-title">局域网文件管理</span>
+      <span id="devName" class="dev"></span>
+    </div>
+    <div class="head-right">
+      <div id="battery" class="battery hidden" title="设备电量">
+        <span class="batt-shell"><i id="battFill"></i></span>
+        <span id="battText">--%</span>
+      </div>
+      <div id="storage" class="storage">读取存储信息…</div>
+    </div>
+  </header>
+
+  <div class="pathbar">
+    <button id="btnUp" class="iconbtn" title="上一级" disabled>↑</button>
+    <div id="crumbs" class="crumbs"></div>
+    <button id="btnRefresh" class="iconbtn" title="刷新">⟳</button>
+  </div>
+
+  <div class="searchbar">
+    <span class="search-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+    <input id="searchInput" type="search" placeholder="搜索当前文件夹" autocomplete="off" enterkeyhint="search">
+    <button id="btnSearch" class="btn">搜索</button>
+    <button id="btnSearchClear" class="btn hidden">清除</button>
+  </div>
+  <div id="searchBanner" class="searchmode-banner hidden"></div>
+
+  <div class="toolbar">
+    <button id="meshSwitch" class="btn mesh-btn hidden" title="在当前页面直接进入组网设备">🌐 组网 ▾</button>
+    <button id="btnUpload" class="btn primary">＋ 上传文件</button>
+    <button id="btnMkdir" class="btn">新建文件夹</button>
+    <button id="btnSort" class="btn">排序：名称 ↑</button>
+    <button id="btnSelect" class="btn">多选</button>
+    <label class="chk"><input type="checkbox" id="chkHidden">显示隐藏文件</label>
+  </div>
+
+  <div id="selbar" class="selbar hidden">
+    <span id="selCount">已选 0 项</span>
+    <button id="btnMoveSel" class="btn">移动到…</button>
+    <button id="btnCopySel" class="btn">复制到…</button>
+    <button id="btnDelSel" class="btn danger">删除</button>
+    <button id="btnCancelSel" class="btn">取消</button>
+  </div>
+
+  <div id="uploads" class="uploads hidden"></div>
+  <ul id="list" class="list"></ul>
+  <input type="file" id="fileInput" multiple hidden>
+</div>
+
+<div id="dlg" class="modal hidden">
+  <div class="dialog">
+    <div id="dlgTitle" class="dialog-title"></div>
+    <div id="dlgMsg" class="dialog-msg"></div>
+    <input id="dlgInput" type="text" autocomplete="off" spellcheck="false">
+    <div class="dialog-actions">
+      <button id="dlgCancel" class="btn">取消</button>
+      <button id="dlgOk" class="btn primary">确定</button>
+    </div>
+  </div>
+</div>
+
+<div id="sheet" class="modal hidden">
+  <div class="sheet">
+    <div id="sheetTitle" class="sheet-title"></div>
+    <div id="sheetList"></div>
+  </div>
+</div>
+
+<div id="viewer" class="modal hidden">
+  <div class="viewer-box">
+    <div class="viewer-head"><span id="viewerName"></span><button id="viewerClose" class="iconbtn">✕</button></div>
+    <div id="viewerBody" class="viewer-body"></div>
+    <div class="viewer-foot">
+      <a id="viewerDl" class="btn primary" download>下载文件</a>
+      <button id="viewerClose2" class="btn">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div id="picker" class="modal hidden">
+  <div class="picker-box">
+    <div class="picker-head"><span id="pickerTitle">选择文件夹</span><button id="pickerCancel" class="iconbtn">✕</button></div>
+    <div id="pickerDevices" class="picker-devices hidden"></div>
+    <div class="picker-pathbar">
+      <button id="pickerUp" class="iconbtn">↑</button>
+      <div id="pickerPath" class="picker-path"></div>
+    </div>
+    <div id="pickerList" class="picker-list"></div>
+    <div class="picker-foot"><button id="pickerOk" class="btn primary">选择当前文件夹</button></div>
+  </div>
+</div>
+
+<div id="dropOverlay" class="drop-overlay hidden">松开鼠标，上传到当前文件夹</div>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js?v=142"></script>
+</body>
+</html>

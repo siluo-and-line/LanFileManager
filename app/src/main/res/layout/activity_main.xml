@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/app_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="局域网文件管理"
+            android:textColor="#f3f5f8"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="手机作为服务端 · 浏览器管理本机文件"
+            android:textColor="#8a93a3"
+            android:textSize="13sp" />
+
+        <!-- 服务状态卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvDot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="●"
+                    android:textColor="#5a6577"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/tvStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="服务未启动"
+                    android:textColor="#f3f5f8"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvUrl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="monospace"
+                android:text="—"
+                android:textColor="#4fd18b"
+                android:textIsSelectable="false"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvMdnsUrl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="monospace"
+                android:text="mDNS：—"
+                android:textColor="#6fd3ff"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tvHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="3dp"
+                android:text="启动后这里会显示访问地址；同一局域网（Wi-Fi / 手机热点）内的设备用浏览器打开即可。"
+                android:textColor="#8a93a3"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="端口"
+                    android:textColor="#8a93a3"
+                    android:textSize="14sp" />
+
+                <EditText
+                    android:id="@+id/etPort"
+                    android:layout_width="92dp"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@drawable/input_bg"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="5"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:singleLine="true"
+                    android:text="8080"
+                    android:textColor="#f3f5f8"
+                    android:textSize="15sp" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <Button
+                    android:id="@+id/btnToggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:backgroundTint="#2ea062"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="18dp"
+                    android:text="启动服务"
+                    android:textColor="#ffffff"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 权限卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="权限"
+                android:textColor="#f3f5f8"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnGrant"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#2f6fed"
+                android:text="授予“所有文件访问权限”"
+                android:textColor="#ffffff"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="3dp"
+                android:text="需要“所有文件访问权限”才能浏览、上传和下载内部存储。Android 13+ 还会请求通知权限，用于服务的常驻通知。"
+                android:textColor="#8a93a3"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 访问密码卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="访问密码"
+                android:textColor="#f3f5f8"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cbPwd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:buttonTint="#37c27a"
+                android:text="启用访问密码保护（浏览器访问需登录）"
+                android:textColor="#c9d2df"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/etPassword"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/input_bg"
+                android:hint="输入密码（至少 4 位）；已设置时留空表示不修改"
+                android:inputType="textPassword"
+                android:maxLength="64"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:singleLine="true"
+                android:textColor="#f3f5f8"
+                android:textColorHint="#5a6577"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:lineSpacingExtra="3dp"
+                android:text="启用后：浏览器打开任意页面会弹出登录框，用户名任意填，密码填这里设置的密码；浏览、上传、下载、压缩包、预览全部受保护。取消勾选并保存即关闭。密码只以 SHA-256 摘要保存在本机，不联网。"
+                android:textColor="#8a93a3"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 局域网多设备组网卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="局域网多设备组网"
+                android:textColor="#f3f5f8"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cbMesh"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:buttonTint="#37c27a"
+                android:text="启用局域网多设备组网模式"
+                android:textColor="#c9d2df"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:lineSpacingExtra="3dp"
+                android:text="开启后本机会在局域网内自动广播并扫描同样开启组网的设备，自动完成组网（UDP 47831）。组网设备之间互访不需要访问密码；浏览器端连接任意一台设备后，可在工具栏「组网」按钮直接进入组网内的其他设备，在同一个页面内像使用一台设备一样浏览、上传、下载和管理文件，不跳转页面、也不需要再次输入密码。文件（夹）的「复制到…」「移动到…」可在目标选择器中选取组网内其他设备及其文件夹，完成跨设备复制或移动。仅同一局域网内有效。"
+                android:textColor="#8a93a3"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvMesh"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="3dp"
+                android:text="组网状态：未启用"
+                android:textColor="#9aa3b2"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- 高级设置：mDNS / 保活 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="高级设置（mDNS / 保活策略）"
+                android:textColor="#f3f5f8"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <CheckBox
+                android:id="@+id/cbMdns"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:buttonTint="#37c27a"
+                android:text="启用 mDNS（局域网内可用 主机名.local 访问）"
+                android:textColor="#c9d2df"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="主机名"
+                    android:textColor="#8a93a3"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etMdnsHost"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/input_bg"
+                    android:digits="abcdefghijklmnopqrstuvwxyz0123456789-"
+                    android:hint="lanfiles"
+                    android:inputType="textNoSuggestions"
+                    android:maxLength="24"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:singleLine="true"
+                    android:textColor="#f3f5f8"
+                    android:textColorHint="#5a6577"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text=".local"
+                    android:textColor="#8a93a3"
+                    android:textSize="13sp"
+                    android:fontFamily="monospace" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="实例名"
+                    android:textColor="#8a93a3"
+                    android:textSize="13sp" />
+
+                <EditText
+                    android:id="@+id/etMdnsInstance"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/input_bg"
+                    android:hint="局域网文件管理（显示在局域网设备列表中）"
+                    android:inputType="textNoSuggestions"
+                    android:maxLength="30"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:singleLine="true"
+                    android:textColor="#f3f5f8"
+                    android:textColorHint="#5a6577"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/etMdnsTxt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/input_bg"
+                android:gravity="top|start"
+                android:hint="自定义 TXT 记录（每行 key=value，可选，如 note=书房电脑）"
+                android:inputType="textMultiLine|textNoSuggestions"
+                android:maxLines="4"
+                android:minLines="2"
+                android:padding="10dp"
+                android:textColor="#f3f5f8"
+                android:textColorHint="#5a6577"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnMdnsCheck"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#24323f"
+                android:text="mDNS 自检（本机查询测试）"
+                android:textColor="#ffffff"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvMdnsCheck"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:lineSpacingExtra="2dp"
+                android:text="自检会在本机向 224.0.0.251:5353 发一条查询，确认应答器与组播收发正常；电脑仍解析失败时多为路由器 AP 隔离/组播过滤或防火墙拦截。"
+                android:textColor="#8a93a3"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="保活策略"
+                android:textColor="#f3f5f8"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rgKeep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/rbStandard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#37c27a"
+                    android:text="标准（省电）"
+                    android:textColor="#c9d2df"
+                    android:textSize="13sp" />
+
+                <RadioButton
+                    android:id="@+id/rbSmart"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#37c27a"
+                    android:text="智能（默认，按需唤醒）"
+                    android:textColor="#c9d2df"
+                    android:textSize="13sp" />
+
+                <RadioButton
+                    android:id="@+id/rbAggressive"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:buttonTint="#37c27a"
+                    android:text="强力（常驻锁 + 看门狗 + 开机自启）"
+                    android:textColor="#c9d2df"
+                    android:textSize="13sp" />
+            </RadioGroup>
+
+            <TextView
+                android:id="@+id/tvKeepDesc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="#8a93a3"
+                android:textSize="12sp" />
+
+            <CheckBox
+                android:id="@+id/cbBoot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:buttonTint="#37c27a"
+                android:text="开机自动启动服务（需先在系统中启动过一次）"
+                android:textColor="#c9d2df"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnBattery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#24323f"
+                android:text="忽略电池优化"
+                android:textColor="#ffffff"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnSave"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#2f6fed"
+                android:text="保存并应用设置"
+                android:textColor="#ffffff"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- 检查更新 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="检查更新"
+                android:textColor="#f3f5f8"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvVersion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="当前版本：—"
+                android:textColor="#9aa3b2"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/btnCheckUpdate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="#2f6fed"
+                android:text="检查更新（GitHub）"
+                android:textColor="#ffffff"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvUpdate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="3dp"
+                android:text="从 GitHub 仓库 siluo-and-line/LanFileManager 的 Release 页面检查最新版本并打开下载。"
+                android:textColor="#8a93a3"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 使用说明 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="使用说明"
+                android:textColor="#f3f5f8"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:lineSpacingExtra="4dp"
+                android:text="1. 手机和电脑连接同一个 Wi-Fi（或电脑连接手机热点）。\n2. 点击“启动服务”，把显示的地址在电脑 / 手机浏览器中打开。\n3. 网页里可以：浏览文件夹、上传（支持多选、拖拽）、下载、在线预览图片/视频/音乐/文本、新建文件夹、重命名、复制、移动、删除。\n4. 仅允许局域网私有地址访问，拒绝公网连接；服务在后台以通知常驻，可在通知栏一键停止。\n5. 修改端口后会自动按新端口重启监听。"
+                android:textColor="#9aa3b2"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
